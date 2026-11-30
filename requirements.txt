@@ -1,0 +1,29 @@
+
+# Dataset
+datasets
+
+# Data manipulation
+pandas
+numpy
+
+# NLP and tokenization
+nltk
+spacy
+transformers
+tokenizers
+
+# Machine Learning
+scikit-learn
+
+# Deep Learning
+tensorflow
+
+# Visualization
+matplotlib
+seaborn
+
+# Application
+streamlit
+
+# Utilities
+tqdm
