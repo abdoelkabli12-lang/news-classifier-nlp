@@ -37,14 +37,19 @@ def split_and_process():
         train_df, test_size=0.1 , random_state=42, stratify=train_df["label"]
     )
 
-    splits = {
-        "train": train_dataframe,
-        "val": validation_dataframe,
-        "test": test_df,
-    }
+    validation_dataframe.to_csv(raw_dir / "valid.csv", index=False)
 
-    for name, df in splits.items():
-        df = df.copy()
-        df["clean_text"] = df["text"].apply(cleaning_text_by_stemming)
-        df.to_csv(processed_dir / f"{name}_stemmed.csv", index=False)
-        print(f"Saved {name}_stemmed.csv ({len(df)} rows)")
+    # splits = {
+    #     "train": train_dataframe,
+    #     "val": validation_dataframe,
+    #     "test": test_df,
+    # }
+
+    # for name, df in splits.items():
+    #     df = df.copy()
+    #     df["clean_text"] = df["text"].apply(cleaning_text_by_stemming)
+    #     df.to_csv(processed_dir / f"{name}_stemmed.csv", index=False)
+    #     print(f"Saved {name}_stemmed.csv ({len(df)} rows)")
+
+
+split_and_process()
