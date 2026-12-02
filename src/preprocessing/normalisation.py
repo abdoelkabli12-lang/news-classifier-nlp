@@ -7,7 +7,7 @@ def normalize_basic(text: str) -> str :
   text = rex.sub(' ', text)
   return text
 
-print(normalize_basic(" HellO      \nFrOm HeRe "))
+# print(normalize_basic(" HellO      \nFrOm HeRe "))
 
 
 def normalize_punctuation(text:str) -> str :
