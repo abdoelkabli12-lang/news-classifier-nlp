@@ -105,20 +105,3 @@ class BPETokenizer:
         new_merge.append(word)
       char_tuples = new_merge
     return char_tuples
-
-tokenizer = BPETokenizer()
-
-corpus = "low lower lowest low lower"
-
-vocab = tokenizer.fit(corpus, num_merges=7)
-
-print("Learned merges:", tokenizer.merges)
-print("Final vocabulary:", vocab)
-
-# word = ("a", "b", "a", "b")
-# pair = ("a", "b")
-
-# merge_word = tokenizer.merge_word(word, pair)
-# print("merged word: ", merge_word)
-
-print(tokenizer.tokenize("low hey not lowest"))
