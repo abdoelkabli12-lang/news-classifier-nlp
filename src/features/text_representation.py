@@ -1,7 +1,7 @@
 from sklearn.feature_extraction.text import CountVectorizer
 
 def build_onhot_b_of_w(train_text, val_text, test_text, max_features = 1000):
-    bow_vectorizer = CountVectorizer(max_features)
+    bow_vectorizer = CountVectorizer(max_features=max_features)
     X_train_bow = bow_vectorizer.fit_transform(train_text)
     X_val_bow = bow_vectorizer.transform(val_text)
     X_test_bow = bow_vectorizer.transform(test_text)

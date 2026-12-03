@@ -3,7 +3,8 @@ from pathlib import Path
 from src.preprocessing.tokenization import BPETokenizer
 
 
-PROJECT_ROOT = Path(file).resolve().parents[2]
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 TOKENIZER_PATH = PROJECT_ROOT / "models" / "bpe_tokenizer.json"
 
 def load_bpe_tokenizer():
