@@ -1,14 +1,15 @@
-
 # Dataset
 datasets
 
 # Data manipulation
 pandas
 numpy
+scipy
 
 # NLP and tokenization
 nltk
 spacy
+gensim
 transformers
 tokenizers
 
