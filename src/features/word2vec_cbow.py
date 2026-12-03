@@ -1,4 +1,13 @@
 from gensim.models import Word2Vec
+from pathlib import Path
+from src.preprocessing.tokenization import BPETokenizer
+
+
+PROJECT_ROOT = Path(file).resolve().parents[2]
+TOKENIZER_PATH = PROJECT_ROOT / "models" / "bpe_tokenizer.json"
+
+def load_bpe_tokenizer():
+    return BPETokenizer.load(TOKENIZER_PATH)
 
 def train_word2ve_cbow(
     train_texts,
@@ -7,10 +16,10 @@ def train_word2ve_cbow(
     min_count: int = 2,
     epochs: int = 10,
 ):
-    tokenized_sentences = [str(text).split() for text in train_texts]
+
 
     w2v_model = Word2Vec(
-        sentences=tokenized_sentences,
+        sentences=load_bpe_tokenizer,
         vector_size=vector_size,
         window=window,
         min_count=min_count,
@@ -18,7 +27,7 @@ def train_word2ve_cbow(
         workers=4,
         seed=42,
     )
-    
-    w2v_model.train(tokenized_sentences, total_examples=len(tokenized_sentences), epochs=epochs)
+
+    w2v_model.train(load_bpe_tokenizer, total_examples=len(load_bpe_tokenizer), epochs=epochs)
     
     return w2v_model
