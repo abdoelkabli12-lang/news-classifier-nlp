@@ -1,5 +1,7 @@
 import normalisation as norm
 from collections import Counter
+import json
+from pathlib import Path
 
 def word_tokenize(text:str) :
   """Normalize punctuation and split text into individual words."""
@@ -105,3 +107,16 @@ class BPETokenizer:
         new_merge.append(word)
       char_tuples = new_merge
     return char_tuples
+  def save(self, filepath):
+    with open(filepath, "w", encoding="utf-8") as file:
+        json.dump(self.merges, file)
+
+
+  @classmethod
+  def load(cls, filepath):
+      tokenizer = cls()
+
+      with open(filepath, "r", encoding="utf-8") as file:
+          tokenizer.merges = [tuple(pair) for pair in json.load(file)]
+
+      return tokenizer
