@@ -39,17 +39,17 @@ def split_and_process():
 
     validation_dataframe.to_csv(raw_dir / "valid.csv", index=False)
 
-    # splits = {
-    #     "train": train_dataframe,
-    #     "val": validation_dataframe,
-    #     "test": test_df,
-    # }
+    splits = {
+        "train": train_dataframe,
+        "val": validation_dataframe,
+        "test": test_df,
+    }
 
-    # for name, df in splits.items():
-    #     df = df.copy()
-    #     df["clean_text"] = df["text"].apply(cleaning_text_by_stemming)
-    #     df.to_csv(processed_dir / f"{name}_stemmed.csv", index=False)
-    #     print(f"Saved {name}_stemmed.csv ({len(df)} rows)")
+    for name, df in splits.items():
+        df = df.copy()
+        df["clean_text"] = df["text"].apply(cleaning_text_by_stemming)
+        df.to_csv(processed_dir / f"{name}_stemmed.csv", index=False)
+        print(f"Saved {name}_stemmed.csv ({len(df)} rows)")
 
 
 split_and_process()
