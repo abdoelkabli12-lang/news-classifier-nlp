@@ -37,6 +37,8 @@ def split_and_process():
         train_df, test_size=0.1 , random_state=42, stratify=train_df["label"]
     )
 
+    validation_dataframe.to_csv(raw_dir / "valid.csv", index=False)
+
     splits = {
         "train": train_dataframe,
         "val": validation_dataframe,
