@@ -27,10 +27,10 @@ def cleaning_text_by_stemming(text: str):
     return " ".join(tokens)
 
 def split_and_process():
-    raw_dir = Path(__file__).resolve().parent.parent.parent / "data" / "raw"
+    raw_dir = Path(__file__).resolve().parent.parent.parent / "data"
     
-    train_df = pd.read_csv(raw_dir / "train.csv")
-    test_df = pd.read_csv(raw_dir / "test.csv")
+    train_df = pd.read_csv(raw_dir / "raw" / "train.csv")
+    test_df = pd.read_csv(raw_dir / "raw" / "test.csv")
     processed_dir = raw_dir / "processed"
 
     train_dataframe , validation_dataframe = train_test_split(
