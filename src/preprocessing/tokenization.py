@@ -14,7 +14,7 @@ class BPETokenizer:
     """Initialize the BPE tokenizer with an empty list of merge rules."""
     self.merges = []
 
-  def fit (self, corpus, num_merges = 10) :
+  def fit (self, corpus, num_merges = 30) :
     """Train the tokenizer by learning the most frequent adjacent pairs and storing their merge rules."""
     self.merges = []
     words = corpus.split()
@@ -107,6 +107,7 @@ class BPETokenizer:
         new_merge.append(word)
       char_tuples = new_merge
     return char_tuples
+
   def save(self, filepath):
     with open(filepath, "w", encoding="utf-8") as file:
         json.dump(self.merges, file)
