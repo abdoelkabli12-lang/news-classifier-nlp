@@ -34,8 +34,6 @@ def train_word2vec_cbow(
         workers=4,
         seed=42,
     )
-
-    w2v_model.train(sentences, total_examples=len(load_bpe_tokenizer()), epochs=epochs)
     
     return w2v_model
 
@@ -48,15 +46,13 @@ def train_word2ve_skip_gram(
 ) :
     
     w2v_model = Word2Vec(
-    sentences=load_bpe_tokenizer,
-    vector_size=vector_size,
-    window=window,
-    min_count=min_count,
-    sg=1,
-    workers=4,
-    seed=42,
-)
-
-    w2v_model.train(load_bpe_tokenizer, total_examples=len(load_bpe_tokenizer), epochs=epochs)
+        sentences=load_bpe_tokenizer,
+        vector_size=vector_size,
+        window=window,
+        min_count=min_count,
+        sg=1,
+        workers=4,
+        seed=42,
+    )
 
     return w2v_model

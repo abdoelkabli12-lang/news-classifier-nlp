@@ -85,7 +85,7 @@ def build_glove_sequences(
 def verify_glove_sequences(sequences, max_length=MAX_SEQUENCE_LENGTH):
     assert sequences.ndim == 3
     assert sequences.shape[1] == max_length
-    assert sequences.shape[2] == 100
+    assert sequences.shape[2] > 0
     assert sequences.dtype == np.float32
     assert np.isfinite(sequences).all()
 

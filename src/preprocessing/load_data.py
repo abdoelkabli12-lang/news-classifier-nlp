@@ -23,8 +23,6 @@ def load_data():
     print(f"statistiques descriptives : {train_df.describe}")
     print(f"les valeurs manquantes : {train_df.isna().sum()}")
 
-load_data()
-
 
 
 
