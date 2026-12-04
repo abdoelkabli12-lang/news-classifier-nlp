@@ -14,7 +14,7 @@ def build_vocab(train_texts, MAX_VOCAB_SIZE=3000):
         "<UNK>": 1
     }
 
-    print(counter)
+    # print(counter)
 
     most_common_words = counter.most_common(MAX_VOCAB_SIZE - 2)
 
