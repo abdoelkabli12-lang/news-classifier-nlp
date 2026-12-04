@@ -17,10 +17,17 @@ def train_word2ve_cbow(
     min_count: int = 2,
     epochs: int = 10,
 ):
+    sentences = [
+        str(text).split()
+        for text in train_texts
+        if str(text).strip()
+    ]
 
+    if not sentences:
+        raise ValueError("train_texts est vide.")
 
     w2v_model = Word2Vec(
-        sentences=load_bpe_tokenizer,
+        sentences=sentences,
         vector_size=vector_size,
         window=window,
         min_count=min_count,

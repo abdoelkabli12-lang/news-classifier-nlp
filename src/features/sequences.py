@@ -16,6 +16,13 @@ def build_vocab(train_texts, MAX_VOCAB_SIZE=3000):
 
     print(counter)
 
+    most_common_words = counter.most_common(MAX_VOCAB_SIZE - 2)
+
+    for index, (word, _) in enumerate(most_common_words, start=2):
+        vocab[word] = index
+
+    return vocab
+
 def analyze_sequence_lengths(texts):
     lengths = np.array([len(str(text).split()) for text in texts])
     return {
