@@ -38,7 +38,7 @@ def analyze_sequence_lengths(texts):
 def text_to_padded_sequences(texts, vocab: dict[str, int],
                              max_len: int, pad_idx: int = 0, unk_idx: int = 1):
     sequences = np.full((len(texts), max_len), pad_idx, dtype=np.int32)
-    print(sequences)
+    # print(sequences)
 
     for i, text in enumerate(texts):
         tokens = str(text).split()[:max_len]
@@ -69,9 +69,11 @@ def verify_recurrent_shapes(
     embedded_batch = dummy_emb_table[batch]
     print("After Embedding shape (batch_size, seq_len, emb_dim):", embedded_batch.shape)
 
-    recurrent_last_step_shape = (batch_size, hidden_units)
-    recurrent_all_steps_shape = (batch_size, X_train_seq.shape[1], hidden_units)
-    logits_shape = (batch_size, num_classes)
+    actual_batch_size = batch.shape[0]
+
+    recurrent_last_step_shape = (actual_batch_size, hidden_units)
+    recurrent_all_steps_shape = (actual_batch_size, X_train_seq.shape[1], hidden_units)
+    logits_shape = (actual_batch_size, num_classes)
 
     print("Recurrent output (return_sequences=False):", recurrent_last_step_shape)
     print("Recurrent output (return_sequences=True):", recurrent_all_steps_shape)
