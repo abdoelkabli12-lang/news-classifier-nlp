@@ -1,0 +1,13 @@
+.git
+.venv
+.venv*
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.ipynb_checkpoints
+notebooks
+tests
+data
+models
+results
