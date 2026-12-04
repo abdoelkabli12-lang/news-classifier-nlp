@@ -1,4 +1,4 @@
-import normalisation as norm
+import src.preprocessing.normalisation as norm
 from collections import Counter
 import json
 from pathlib import Path
