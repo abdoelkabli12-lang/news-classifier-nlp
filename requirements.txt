@@ -12,7 +12,7 @@ spacy
 gensim
 transformers
 tokenizers
-
+tensorflow
 # Machine Learning
 scikit-learn
 
