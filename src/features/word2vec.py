@@ -2,7 +2,6 @@ from gensim.models import Word2Vec
 from pathlib import Path
 from src.preprocessing.tokenization import BPETokenizer
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 TOKENIZER_PATH = PROJECT_ROOT / "models" / "bpe_tokenizer.json"
 
