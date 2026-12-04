@@ -8,7 +8,7 @@ TOKENIZER_PATH = PROJECT_ROOT / "models" / "bpe_tokenizer.json"
 def load_bpe_tokenizer():
     return BPETokenizer.load(TOKENIZER_PATH)
 
-def train_word2ve_cbow(
+def train_word2vec_cbow(
     train_texts,
     vector_size: int = 100,
     window: int = 5,
@@ -27,6 +27,7 @@ def train_word2ve_cbow(
     w2v_model = Word2Vec(
         sentences=sentences,
         vector_size=vector_size,
+        epochs=epochs,
         window=window,
         min_count=min_count,
         sg=0,
@@ -34,7 +35,7 @@ def train_word2ve_cbow(
         seed=42,
     )
 
-    w2v_model.train(load_bpe_tokenizer, total_examples=len(load_bpe_tokenizer), epochs=epochs)
+    w2v_model.train(sentences, total_examples=len(load_bpe_tokenizer()), epochs=epochs)
     
     return w2v_model
 

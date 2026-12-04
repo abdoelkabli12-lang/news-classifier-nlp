@@ -11,7 +11,7 @@ def build_vocab(train_texts, MAX_VOCAB_SIZE=3000):
 
     vocab = {
         "<PAD>": 0, 
-        "<UNK>": 1
+        "<UNK>": 1,
     }
 
     # print(counter)
