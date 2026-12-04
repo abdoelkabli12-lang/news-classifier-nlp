@@ -1,0 +1,11 @@
+services:
+  trainer:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./results:/app/results
+      - gensim-cache:/root/gensim-data
+
+volumes:
+  gensim-cache:
