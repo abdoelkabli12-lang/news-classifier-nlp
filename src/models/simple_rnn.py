@@ -1,5 +1,6 @@
 import tensorflow as tf
 from tensorflow.keras import layers
+from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_score, recall_score
 
 
 def build_simple_rnn_bpe(vocab_size: int,
@@ -55,3 +56,25 @@ def build_simple_rnn_glove(
         metrics=["accuracy"],
     )
     return model
+
+
+def evaluate_simple_rnn(model, x_test, y_test, batch_size: int = 32):
+    """Return test Loss, Accuracy, Precision, Recall, F1-score and confusion matrix."""
+    evaluation = model.evaluate(
+        x_test,
+        y_test,
+        batch_size=batch_size,
+        verbose=0,
+        return_dict=True,
+    )
+    probabilities = model.predict(x_test, batch_size=batch_size, verbose=0)
+    y_pred = probabilities.argmax(axis=1)
+
+    return {
+        "loss": float(evaluation["loss"]),
+        "accuracy": float(accuracy_score(y_test, y_pred)),
+        "precision": float(precision_score(y_test, y_pred, average="weighted", zero_division=0)),
+        "recall": float(recall_score(y_test, y_pred, average="weighted", zero_division=0)),
+        "f1_score": float(f1_score(y_test, y_pred, average="weighted", zero_division=0)),
+        "confusion_matrix": confusion_matrix(y_test, y_pred),
+    }
